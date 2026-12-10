@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================================================
+       EDITABLE SEO & OPEN GRAPH META TAGS
+       Replace og:url once your GitHub Pages custom URL is live if desired.
+  ========================================================================= -->
+  <title>Atelier Aura Studio — Luxury Canva Templates for Beauty Salons</title>
+  <meta
+    name="description"
+    content="120+ luxury minimalist Canva Free templates, price lists, stories, captions & a 30-day content calendar for beauty salons, skincare, hair, lash & nail brands."
+  />
+
+  <!-- Open Graph / Social Share Previews (Reddit, Pinterest, WhatsApp, X)
+       Optional: Replace 01_Main_Product_Cover.png with your full GitHub Pages HTTPS URL
+       once deployed (e.g. https://USERNAME.github.io/atelier-aura-studio/01_Main_Product_Cover.png). -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atelier Aura Studio — Beauty Salon Canva Mega Kit" />
+  <meta
+    property="og:description"
+    content="120+ editable Canva Free templates, captions, content ideas & a 30-day calendar built for hair salons, estheticians, skincare, nail & lash studios."
+  />
+  <meta property="og:image" content="01_Main_Product_Cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Atelier Aura Studio — Beauty Salon Canva Mega Kit" />
+  <meta
+    name="twitter:description"
+    content="120+ editable Canva Free templates for beauty salons & skincare brands. Instant digital download."
+  />
+  <meta name="twitter:image" content="01_Main_Product_Cover.png" />
+
+  <!-- Google Fonts: Playfair Display (serif) + Plus Jakarta Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =======================================================================
+       ATELIER AURA STUDIO — DESIGN TOKENS
+    ======================================================================= */
+    :root {
+      --bg-cream: #FAF7F2;
+      --surface-beige: #F2ECE4;
+      --surface-elevated: #FBF9F6;
+      --preview-frame: #EDE4D8;
+      --text-espresso: #231F1D;
+      --text-muted: rgba(35, 31, 29, 0.72);
+      --text-soft: rgba(35, 31, 29, 0.56);
+      --accent-gold: #C2A378;
+      --accent-gold-hover: #AF8E61;
+      --border-hairline: rgba(35, 31, 29, 0.09);
+      --border-gold: rgba(194, 163, 120, 0.38);
+      --shadow-card: 0 14px 36px -18px rgba(35, 31, 29, 0.14);
+      --shadow-btn: 0 8px 20px -10px rgba(35, 31, 29, 0.35);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--bg-cream);
+      color: var(--text-espresso);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(
+        circle at 50% -10%,
+        rgba(194, 163, 120, 0.14),
+        transparent 58%
+      );
+      color: var(--text-espresso);
+      min-height: 100dvh;
+      line-height: 1.55;
+      padding: 40px 18px 44px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* =======================================================================
+       1. BRAND HEADER
+    ======================================================================= */
+    .brand-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 2px;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-gold), rgba(194, 163, 120, 0.25));
+      box-shadow: 0 8px 24px -12px rgba(35, 31, 29, 0.25);
+    }
+
+    .avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--text-espresso);
+      color: var(--bg-cream);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .avatar-monogram {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--bg-cream);
+      pointer-events: none;
+    }
+
+    .avatar-inner img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--text-espresso);
+    }
+
+    .brand-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 34ch;
+      line-height: 1.5;
+    }
+
+    /* =======================================================================
+       2. FEATURED PRODUCT CARD
+    ======================================================================= */
+    .product-card {
+      background-color: var(--surface-beige);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Clean 16:9 preview container with subtle built-in placeholder */
+    .preview-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--preview-frame), #E6DACB);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      padding: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .preview-placeholder span {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--text-espresso);
+    }
+
+    .preview-placeholder small {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .preview-box img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.55s var(--ease-luxury);
+    }
+
+    .product-card:hover .preview-box img {
+      transform: scale(1.018);
+    }
+
+    .product-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-espresso);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-espresso);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-gold);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-gold);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 2px 0;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .feature-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* Primary CTA Button */
+    .cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      background-color: var(--text-espresso);
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--text-espresso);
+      box-shadow: var(--shadow-btn);
+      transition:
+        transform 0.25s var(--ease-luxury),
+        background-color 0.25s var(--ease-luxury),
+        border-color 0.25s var(--ease-luxury),
+        box-shadow 0.25s var(--ease-luxury);
+    }
+
+    .cta-primary:hover {
+      background-color: #352E2B;
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(35, 31, 29, 0.42);
+    }
+
+    .cta-primary:active {
+      transform: translateY(0);
+    }
+
+    .cta-price {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+      padding-left: 8px;
+      border-left: 1px solid rgba(250, 247, 242, 0.22);
+    }
+
+    /* =======================================================================
+       3. SECONDARY LINKS SECTION
+    ======================================================================= */
+    .links-section {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 18px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-espresso);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition:
+        transform 0.22s var(--ease-luxury),
+        background-color 0.22s var(--ease-luxury),
+        border-color 0.22s var(--ease-luxury);
+    }
+
+    .link-btn:hover {
+      background-color: var(--surface-beige);
+      border-color: var(--accent-gold);
+      transform: translateY(-1.5px);
+    }
+
+    .link-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .link-sub {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    .link-arrow {
+      color: var(--accent-gold);
+      font-size: 1rem;
+      transition: transform 0.22s var(--ease-luxury);
+    }
+
+    .link-btn:hover .link-arrow {
+      transform: translateX(3px);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
+
+    /* =======================================================================
+       4. MINIMAL FOOTER
+    ======================================================================= */
+    .site-footer {
+      text-align: center;
+      padding-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      letter-spacing: 0.03em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- =====================================================================
+         1. BRAND HEADER
+         Tip: Replace avatar img src with a local ./avatar.jpg if you prefer,
+         or remove <img> to show the built-in "AA" monogram automatically.
+    ===================================================================== -->
+    <header class="brand-header">
+      <div class="avatar-ring">
+        <div class="avatar-inner" aria-label="Atelier Aura Studio monogram AA">
+          <span class="avatar-monogram" aria-hidden="true">AA</span>
+          <img
+            src="https://public-files.gumroad.com/fyqbckd2e3le010ba6d1jcy212zz"
+            alt="Atelier Aura Studio"
+            onerror="this.remove()"
+          />
+        </div>
+      </div>
+      <h1 class="brand-title">Atelier Aura Studio</h1>
+      <p class="brand-subtitle">
+        Luxury Canva Templates &amp; Branding Kits for Beauty Salons
+      </p>
+    </header>
+
+    <!-- =====================================================================
+         2. FEATURED PRODUCT CARD
+         Replace href, title, preview image URL, and bullets as needed.
+    ===================================================================== -->
+    <section class="product-card" aria-labelledby="featured-product-title">
+      <!-- 16:9 Preview Container: uses 01_Main_Product_Cover.png stored beside index.html -->
+      <div class="preview-box">
+        <div class="preview-placeholder" aria-hidden="true">
+          <span>Beauty Salon Social Media Mega Kit</span>
+          <small>16:9 Pack Preview Placeholder</small>
+        </div>
+        <img
+          src="./01_Main_Product_Cover.png"
+          alt="Beauty Salon Pack — 120+ Editable Canva Free Templates Preview"
+          loading="eager"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <div class="product-header">
+        <h2 id="featured-product-title" class="product-title">Beauty Salon Pack</h2>
+        <span class="badge">Digital Download</span>
+      </div>
+
+      <ul class="feature-list">
+        <li>120+ editable Canva Free templates (posts, stories, price lists &amp; highlights)</li>
+        <li>Instant download with 5 PDF guides, 30 captions &amp; 30-day content calendar</li>
+        <li>Commercial-ready minimalist design for hair, skin, nail, lash &amp; brow studios</li>
+      </ul>
+
+      <!-- Primary Gumroad Product Link (Verified Live Product URL) -->
+      <a
+        class="cta-primary"
+        href="https://atelieraurastudio.gumroad.com/l/beauty-salon-instagram-templates-canva-kit"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Get the Pack on Gumroad</span>
+        <span class="cta-price">$9.99</span>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         3. SECONDARY LINKS SECTION
+         Edit, reorder, or uncomment extra social/store links below.
+    ===================================================================== -->
+    <nav class="links-section" aria-label="Studio &amp; Storefront Links">
+      <p class="section-label">Explore More</p>
+
+      <!-- Live Gumroad Storefront -->
+      <a
+        class="link-btn"
+        href="https://atelieraurastudio.gumroad.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="link-meta">
+          <span>Browse Full Shop</span>
+          <span class="link-sub">atelieraurastudio.gumroad.com</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+
+      <!-- Reddit Profile (Verified Live Profile) -->
+      <a
+        class="link-btn"
+        href="https://www.reddit.com/user/Thick-Shame9820/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="link-meta">
+          <span>Atelier Aura on Reddit</span>
+          <span class="link-sub">u/Thick-Shame9820 · Updates &amp; Previews</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+
+      <!-- Etsy Studio Profile (Verified Live Public Profile) -->
+      <a
+        class="link-btn"
+        href="https://www.etsy.com/people/1js5owakhr2dvbc6"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="link-meta">
+          <span>Atelier Aura Studio on Etsy</span>
+          <span class="link-sub">Public Creator Profile</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+
+      <!-- Live Pinterest Business Profile -->
+      <a
+        class="link-btn"
+        href="https://www.pinterest.com/atelieraurastudiohq/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="link-meta">
+          <span>Pinterest</span>
+          <span class="link-sub">atelieraurastudiohq · Beauty Salon Canva Ideas</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+
+      <!-- OPTIONAL: Uncomment & replace handles when ready to add socials/contact
+      <a
+        class="link-btn"
+        href="https://www.instagram.com/YOUR_INSTAGRAM_HANDLE/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="link-meta">
+          <span>Instagram</span>
+          <span class="link-sub">Daily salon branding inspiration</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+
+      <a
+        class="link-btn"
+        href="https://www.pinterest.com/YOUR_PINTEREST_HANDLE/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="link-meta">
+          <span>Pinterest</span>
+          <span class="link-sub">Luxury beauty templates &amp; moodboards</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+
+      <a
+        class="link-btn"
+        href="mailto:hello@example.com"
+      >
+        <span class="link-meta">
+          <span>Contact</span>
+          <span class="link-sub">Custom kits &amp; support inquiries</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+      -->
+    </nav>
+
+    <!-- =====================================================================
+         4. MINIMAL FOOTER
+    ===================================================================== -->
+    <footer class="site-footer">
+      <p>&copy; Atelier Aura Studio</p>
+    </footer>
+  </main>
+</body>
+</html>
